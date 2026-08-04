@@ -1,0 +1,23 @@
+name: Production smoke test
+
+on:
+  schedule:
+    - cron: '0 6 * * *'   # daily at 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  title-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch live page and check title
+        run: |
+          BODY=$(curl -fsSL --max-time 15 https://trippyalice.com/)
+          if echo "$BODY" | grep -qi "Dietética Feria"; then
+            echo "::error::Live site still serving wrong content (Dietética Feria)"
+            exit 1
+          fi
+          if ! echo "$BODY" | grep -qi "TrippyAlice"; then
+            echo "::error::Live site does not contain expected TrippyAlice content"
+            exit 1
+          fi
+          echo "OK — live site serves TrippyAlice content"
