@@ -11,3 +11,5 @@ GitHub Pages source: `main` / repository root. The `CNAME` file owns the custom 
 ## Boundary
 
 No private monorepo material, case strategy, personal data, internal agent discourse, or implementable ASX Math belongs here.
+
+Published essays: `white-rabbit-map.html`, `epistemic-humor.html`. Later series pages stay out of this repository until a boundary review copies one page in.
