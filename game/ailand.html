@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alice in AI Land — TrippyAlice</title>
+  <meta name="description" content="A light three.js exploration: Wonderland to AI Land. Story and metaphor only.">
+  <link rel="canonical" href="https://trippyalice.com/game/ailand.html">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    :root { color-scheme: dark; }
+    body.game { margin: 0; background: #07090f; color: #f2e9ff; overflow: hidden; }
+    #stage { position: fixed; inset: 0; }
+    #hud {
+      position: fixed; inset: auto 0 0 0; z-index: 2;
+      display: grid; gap: 0.5rem;
+      padding: 0.75rem 1rem 1rem;
+      background: linear-gradient(transparent, rgba(7,9,15,.92) 30%);
+      pointer-events: none;
+    }
+    #hud .bar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; pointer-events: auto; }
+    #hud button, #hud a.btn {
+      font: inherit; min-height: 44px; padding: 0.4rem 0.85rem;
+      border-radius: 999px; border: 1px solid #5a4a8a; background: #1a1430; color: inherit;
+      text-decoration: none; cursor: pointer;
+    }
+    #hud button:focus-visible, #hud a.btn:focus-visible { outline: 3px solid #c4b5fd; outline-offset: 2px; }
+    #card {
+      max-width: 42rem; pointer-events: auto;
+      background: rgba(24,18,48,.92); border: 1px solid #6d5a9e; border-radius: 12px;
+      padding: 0.85rem 1rem; backdrop-filter: blur(6px);
+    }
+    #card[hidden] { display: none; }
+    #card h2 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+    #card p { margin: 0; color: #d7c9f5; }
+    #status { font-size: 0.9rem; color: #b9a8e6; }
+    .mobile-pad {
+      position: fixed; right: 0.75rem; bottom: 7.5rem; z-index: 3;
+      display: none; grid-template-columns: 48px 48px 48px; gap: 0.35rem;
+    }
+    @media (max-width: 800px), (pointer: coarse) {
+      .mobile-pad { display: grid; }
+    }
+    .mobile-pad button {
+      width: 48px; height: 48px; border-radius: 10px;
+      border: 1px solid #5a4a8a; background: #1a1430aa; color: #fff; font-size: 1.1rem;
+    }
+    .mobile-pad .spacer { visibility: hidden; }
+  </style>
+</head>
+<body class="game">
+  <canvas id="stage" aria-label="Alice in AI Land exploration map"></canvas>
+  <div class="mobile-pad" aria-label="Movement pad">
+    <span class="spacer"></span>
+    <button type="button" data-dir="n" aria-label="North">↑</button>
+    <span class="spacer"></span>
+    <button type="button" data-dir="w" aria-label="West">←</button>
+    <button type="button" data-dir="s" aria-label="South">↓</button>
+    <button type="button" data-dir="e" aria-label="East">→</button>
+  </div>
+  <div id="hud">
+    <div id="card" hidden>
+      <h2 id="card-title">Zone</h2>
+      <p id="card-body"></p>
+    </div>
+    <div class="bar">
+      <span id="status">WASD / arrows to walk · walk into glowing tiles</span>
+      <a class="btn" href="../index.html">← Story home</a>
+      <a class="btn" href="https://alisonscorpion.com/desktop/dspe-observatory.html">DSPE Observatory</a>
+      <button type="button" id="btn-help">Help</button>
+    </div>
+  </div>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+  <script type="module" src="./ailand.js"></script>
+</body>
+</html>
