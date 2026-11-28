@@ -4,6 +4,12 @@ Append-only log of files actually written in this story repo. Newer entries go a
 
 The private project log, including files outside this repo, is `asx/website/changelog.md`.
 
+## 2026-11-28
+
+- `were-all-mad-here.html` — created (contradiction / tea-party parable; fiction badge).
+- `index.html` — nav + series link to We're All Mad Here.
+- `knowledgebase.html` — Chapter 10 addendum: Deep Thought twin / ASX Satellite Brief (form 42) metaphor vs instrument panel.
+
 ## 2026-11-14
 
 - Added three.js explorer `game/ailand.html` + `game/ailand.js` (Wonderland → AI Land walkabout).

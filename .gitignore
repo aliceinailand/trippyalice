@@ -1,0 +1,4 @@
+# Local engine/browser packages — never commit
+*.deb
+*.tar.gz
+*.AppImage
